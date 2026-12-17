@@ -42,21 +42,10 @@ These are benchmark results on demo data, run on one ordinary PC with a stand-in
 
 ## How it works
 
-```mermaid
-flowchart LR
-    W["Website chat"] --> API["FastAPI<br/>REST API and webhooks"]
-    I["Shared team inbox"] --> API
-    M["Company software"] --> API
-    P["React panel"] --> API
-    API --> Q[("Durable<br/>job queue")]
-    Q --> A["AI agent worker"]
-    A --> R["Hybrid retrieval<br/>BM25 + embeddings"]
-    R --> K[("Company<br/>knowledge")]
-    A --> G["Token limits"]
-    A --> L["Language model<br/>+ fallback model"]
-    L -->|"asks for a person"| H["Human handover"]
-    L -->|"answers"| C["Customer"]
-```
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/architecture-dark.png">
+  <img src="assets/architecture-light.png" alt="Website chat, a shared inbox, a REST API and the React panel reach a FastAPI service. It stores each message in a durable job queue. An AI agent worker uses hybrid retrieval and a language model, then replies to the customer or hands over to a person. Every request is recorded.">
+</picture>
 
 ## The product
 
