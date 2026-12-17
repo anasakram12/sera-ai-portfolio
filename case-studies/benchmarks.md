@@ -18,7 +18,7 @@ These numbers say nothing about customer satisfaction or sales. They show how th
 
 400 customers wrote at the same time, and 100 of those messages were delivered twice, as messaging channels sometimes do. The server was killed after five answers and then started again.
 
-| | |
+| Measure | Result |
 |---|---|
 | Messages sent | 500, of which 100 were repeats |
 | Repeats recognised | 100 |
@@ -31,7 +31,7 @@ These numbers say nothing about customer satisfaction or sales. They show how th
 
 A company allowed 25 AI replies a day. 150 customers wrote at once.
 
-| | |
+| Measure | Result |
 |---|---|
 | AI replies given | **25** |
 | Customers handed to a person | 125 |
@@ -57,7 +57,7 @@ The next step is to give meaning more weight when a question contains no names o
 
 100 messages, one after another. The time the model took is subtracted. What remains covers receiving, queueing, the knowledge search and sending.
 
-| | |
+| Measure | Result |
 |---|---|
 | Typical (median) | **0.26 seconds** |
 | 95 of 100 were faster than | 0.28 seconds |

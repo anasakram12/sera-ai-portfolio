@@ -16,7 +16,7 @@
 
 ## Measured results
 
-| | |
+| Result | Under what conditions |
 |---|---|
 | **0 of 400 messages lost** | when the server was killed while it was answering, and started again |
 | **0 customers answered twice** | in the same run, with 100 of the messages delivered twice |
@@ -44,18 +44,18 @@ These are benchmark results on demo data, run on one ordinary PC with a stand-in
 
 ```mermaid
 flowchart LR
-    W[Website chat] --> API
-    I[Shared team inbox] --> API
-    M[Company's own software] --> API[FastAPI<br/>REST API and webhooks]
-    P[React panel] --> API
-    API --> Q[(Durable<br/>job queue)]
-    Q --> A[AI agent worker]
-    A --> R[Hybrid retrieval<br/>BM25 + embeddings]
-    R --> K[(Company<br/>knowledge)]
-    A --> G[Token limits]
-    A --> L[Language model<br/>+ fallback model]
-    L -- function call --> H[Human handover]
-    L -- answer --> C[Customer]
+    W["Website chat"] --> API["FastAPI<br/>REST API and webhooks"]
+    I["Shared team inbox"] --> API
+    M["Company software"] --> API
+    P["React panel"] --> API
+    API --> Q[("Durable<br/>job queue")]
+    Q --> A["AI agent worker"]
+    A --> R["Hybrid retrieval<br/>BM25 + embeddings"]
+    R --> K[("Company<br/>knowledge")]
+    A --> G["Token limits"]
+    A --> L["Language model<br/>+ fallback model"]
+    L -->|"asks for a person"| H["Human handover"]
+    L -->|"answers"| C["Customer"]
 ```
 
 ## The product
